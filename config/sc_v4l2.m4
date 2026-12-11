@@ -54,7 +54,7 @@ AC_DEFUN([SC_CHECK_V4L2], [
   ioctl (0, VIDIOC_S_OUTPUT, NULL);
   ioctl (0, VIDIOC_S_FMT, NULL);
   select (0, NULL, NULL, NULL, NULL);
-  write (0, NULL, 0);
+  write (0, &pf, 0);
 ]])], [AS_VAR_SET([myresult], [yes])], )
 
   dnl Act based on link test result

@@ -331,8 +331,7 @@ MPI_Aint a, b, res;
 a = 42;
 b = 12;
 MPI_Init ((int *) 0, (char ***) 0);
-res = MPI_Aint_diff (a, b);
-MPI_Finalize ();
+if ((res = MPI_Aint_diff (a, b)) != 0) { MPI_Finalize (); }
 ]])],
 [AC_MSG_RESULT([successful])
  $1],
