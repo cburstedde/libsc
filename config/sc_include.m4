@@ -210,8 +210,8 @@ AC_DEFUN([SC_CHECK_JSON],
   SC_SEARCH_LIBS([json_integer], [[#include <jansson.h>]],
 [[
 json_t *jint, *jreal;
-if (jint == json_integer ((json_int_t) 15)) { json_decref (jint); }
-if (jreal == json_real (.5)) { json_decref (jreal); }
+if ((jint = json_integer ((json_int_t) 5)) != NULL) { json_decref (jint); }
+if ((jreal = json_real (.42)) != NULL) { json_decref (jreal); }
 ]], [jansson],
   [AC_DEFINE([HAVE_JSON], [1],
              [Define to 1 if json_integer and json_real link])
