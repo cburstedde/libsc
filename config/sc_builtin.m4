@@ -19,10 +19,14 @@ AC_DEFUN([SC_BUILTIN_GETOPT_PREFIX],
 $1_PROVIDE_GETOPT="no"
 AC_MSG_CHECKING([for getopt])
 AC_LINK_IFELSE([AC_LANG_PROGRAM(
-[[#include <getopt.h>]], [[
+[[#include <string.h>
+  #include <getopt.h>
+]], [[
 int oi;
 struct option lo;
-getopt_long (0, 0, "abc:", &lo, &oi);
+char *argv = NULL;
+memset (&lo, 0, sizeof (struct option));
+getopt_long (0, &argv, "abc:", &lo, &oi);
 ]])], [AC_MSG_RESULT([successful])], [
     AC_MSG_RESULT([failed])
     AC_MSG_NOTICE([did not find getopt. Activating builtin])
