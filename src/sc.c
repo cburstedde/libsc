@@ -1657,6 +1657,16 @@ sc_have_json (void)
 #endif
 }
 
+int
+sc_have_jpeg (void)
+{
+#ifndef SC_HAVE_JPEG
+  return 0;
+#else
+  return 1;
+#endif
+}
+
 void
 sc_sleep (unsigned milliseconds){
 #if _POSIX_C_SOURCE >= 199309L

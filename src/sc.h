@@ -954,6 +954,11 @@ int                 sc_have_zlib (void);
  */
 int                 sc_have_json (void);
 
+/** Return whether we have found a JPEG library at configure time.
+ * \return          True if and only if SC_HAVE_JPEG is defined.
+ */
+int                 sc_have_jpeg (void);
+
 /** Portable function to sleep a prescribed amount of milliseconds.
  *
  * \param [in] milliseconds The number of milliseconds to sleep.

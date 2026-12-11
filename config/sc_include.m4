@@ -220,6 +220,32 @@ if (jreal == json_real (.5)) { json_decref (jreal); }
   AC_SUBST([$1_HAVE_JSON])
 ])
 
+dnl SC_CHECK_JPEG(PREFIX)
+dnl Check whether central functions of libjpeg are found (in -ljpeg).
+dnl We AC_DEFINE HAVE_JPEG to 1 depending on whether it is found.
+dnl We set the shell variable PREFIX_HAVE_JPEG to yes if found.
+dnl
+AC_DEFUN([SC_CHECK_JPEG],
+[
+  SC_SEARCH_LIBS([jpeg_start_decompress],
+[[#include <stdio.h>
+  #include <jpeglib.h>
+]],
+[[
+struct jpeg_decompress_struct sinfo, *cinfo = &sinfo;
+JSAMPARRAY buffer = NULL;
+jpeg_create_decompress (cinfo);
+jpeg_read_header (cinfo, TRUE);
+jpeg_start_decompress (cinfo);
+jpeg_read_scanlines (cinfo, buffer, 1);
+]], [jpeg],
+  [AC_DEFINE([HAVE_JPEG], [1],
+             [Define to 1 if libjpeg functions link])
+   $1_HAVE_JPEG="yes"],
+  [$1_HAVE_JPEG=])
+  AC_SUBST([$1_HAVE_JPEG])
+])
+
 dnl SC_CHECK_LIB(LIBRARY LIST, FUNCTION, TOKEN, PREFIX)
 dnl Check for FUNCTION first as is, then in each of the libraries.
 dnl Set shell variable PREFIX_HAVE_TOKEN to nonempty if found.
@@ -394,6 +420,7 @@ AC_CHECK_PROG([$1_HAVE_DOT], [dot], [YES], [NO])
 SC_CHECK_MATH([$1])
 SC_CHECK_ZLIB([$1])
 SC_CHECK_JSON([$1])
+SC_CHECK_JPEG([$1])
 dnl SC_CHECK_LIB([lua53 lua5.3 lua52 lua5.2 lua51 lua5.1 lua5 lua],
 dnl              [lua_createtable], [LUA], [$1])
 dnl SC_CHECK_BLAS_LAPACK([$1])
