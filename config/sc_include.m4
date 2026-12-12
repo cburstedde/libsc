@@ -242,6 +242,9 @@ jpeg_start_decompress (cinfo);
 jpeg_read_scanlines (cinfo, buffer, 1);
 ]], [jpeg],
   [$1_HAVE_JPEG="yes"])
+else
+  AC_MSG_CHECKING([for libjpeg])
+  AC_MSG_RESULT([deconfigured])
 fi
 if test "x$$1_HAVE_JPEG" = xyes ; then
   AC_DEFINE([HAVE_JPEG], [1],
