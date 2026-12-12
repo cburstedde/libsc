@@ -11,6 +11,10 @@ AC_DEFUN([SC_CHECK_V4L2], [
 
   dnl Run link test for V4L2 device interaction
   AS_VAR_PUSHDEF([myresult], [ac_cv_link_v4l2])dnl
+
+# The global enable_extralibs variable affects V4L2
+if test "x$$1_ENABLE_EXTRALIBS" = xyes ; then
+
   AC_LINK_IFELSE([AC_LANG_PROGRAM(
 [[
 #include <stdio.h>
@@ -55,13 +59,18 @@ AC_DEFUN([SC_CHECK_V4L2], [
   ioctl (0, VIDIOC_S_FMT, NULL);
   select (0, NULL, NULL, NULL, NULL);
   write (0, &pf, 0);
-]])], [AS_VAR_SET([myresult], [yes])], )
+]])], [AS_VAR_SET([myresult], [yes])])
 
   dnl Act based on link test result
   AS_VAR_IF([myresult], [yes],
       [AC_DEFINE([ENABLE_V4L2], 1, [Development with V4L2 devices works])
        AC_MSG_RESULT([yes])],
       [AC_MSG_RESULT([no])])
+else
+  AC_MSG_RESULT([deconfigured])
+fi
+
+  dnl this code always executes
   AM_CONDITIONAL([$1_ENABLE_V4L2],
                  [AS_VAR_TEST_SET([myresult])])
   AS_VAR_POPDEF([myresult])

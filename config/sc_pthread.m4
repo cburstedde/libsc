@@ -23,6 +23,7 @@ SC_ARG_ENABLE_PREFIX([pthread],
        to avoid the latter, specify LIBS=<PTHREAD_LIBS> on configure line
   ],
   [PTHREAD], [$1])
+if test "x$$1_ENABLE_EXTRALIBS" = xyes ; then
 if test "x$$1_ENABLE_PTHREAD" != xno ; then
   $1_PTHREAD_CFLAGS=
   if test "x$$1_ENABLE_PTHREAD" != xyes ; then
@@ -51,5 +52,8 @@ dnl CFLAGS="$PRE_PTHREAD_CFLAGS"
   AC_MSG_RESULT([successful])
 else
   AC_MSG_RESULT([not used])
+fi
+else
+  AC_MSG_RESULT([deconfigured])
 fi
 ])

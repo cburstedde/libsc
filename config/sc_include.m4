@@ -227,6 +227,8 @@ dnl We set the shell variable PREFIX_HAVE_JPEG to yes if found.
 dnl
 AC_DEFUN([SC_CHECK_JPEG],
 [
+$1_HAVE_JPEG=
+if test "x$$1_ENABLE_EXTRALIBS" = xyes ; then
   SC_SEARCH_LIBS([jpeg_start_decompress],
 [[#include <stdio.h>
   #include <jpeglib.h>
@@ -239,10 +241,12 @@ jpeg_read_header (cinfo, TRUE);
 jpeg_start_decompress (cinfo);
 jpeg_read_scanlines (cinfo, buffer, 1);
 ]], [jpeg],
-  [AC_DEFINE([HAVE_JPEG], [1],
-             [Define to 1 if libjpeg functions link])
-   $1_HAVE_JPEG="yes"],
-  [$1_HAVE_JPEG=])
+  [$1_HAVE_JPEG="yes"])
+fi
+if test "x$$1_HAVE_JPEG" = xyes ; then
+  AC_DEFINE([HAVE_JPEG], [1],
+            [Define to 1 if libjpeg functions link])
+fi
   AC_SUBST([$1_HAVE_JPEG])
 ])
 
